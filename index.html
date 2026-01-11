@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ВЕШАЛКА</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500&family=Manrope:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-container">
+            <a href="#" class="logo">
+                <img src="./images/logo.png" alt="ВЕШАЛКА" class="logo-img">
+            </a>
+            
+            <nav class="nav-menu">
+                <a href="#" data-category="all" class="active">Все статьи</a>
+                <a href="#" data-category="мода">Мода</a>
+                <a href="#" data-category="красота">Красота</a>
+                <a href="#" data-category="образ жизни">Образ жизни</a>
+                <a href="#" data-category="показы">Показы</a>
+            </nav>
+
+            <button class="search-btn" id="search-toggle-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+            </button>
+        </div>
+
+        <div class="search-bar" id="search-bar">
+            <input type="text" id="search-input" placeholder="Поиск по статьям...">
+            <button class="close-search" id="close-search-btn">✕</button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-slider" id="hero-slider"></div>
+        <div class="hero-overlay">
+            <h1 class="main-title">ВЕШАЛКА</h1>
+            <p class="subtitle">ДИДЖИТАЛ ЖУРНАЛ О МОДЕ</p>
+        </div>
+    </section>
+
+    <main class="container">
+        <div class="top-panel">
+            <h2 id="section-title">ВСЕ СТАТЬИ <span class="filter-icon">///</span></h2>
+            
+            <select id="date-sort" class="minimal-select">
+                <option value="newest">Сначала новые</option>
+                <option value="oldest">Сначала старые</option>
+            </select>
+        </div>
+
+        <div class="articles-grid" id="articles-container">
+            </div>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 ВЕШАЛКА</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

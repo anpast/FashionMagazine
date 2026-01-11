@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ВЕШАЛКА — Статья</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500&family=Manrope:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Стили специально для страницы одной статьи */
+        .article-content-wrapper {
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+        .full-article-image {
+            width: 100%;
+            height: 60vh;
+            object-fit: cover;
+            margin-bottom: 40px;
+        }
+        .article-category-tag {
+            text-transform: uppercase;
+            font-weight: 600;
+            color: var(--accent-brown);
+            letter-spacing: 2px;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .full-title {
+            font-family: var(--font-head);
+            font-size: 60px;
+            line-height: 1;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+        .article-full-text {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #333;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 30px;
+            text-decoration: none;
+            color: black;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <img src="./images/logo.png" alt="ВЕШАЛКА" class="logo-img">
+            </a>
+            <nav class="nav-menu">
+                <a href="index.html">На главную</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="article-content-wrapper">
+        <a href="index.html" class="back-link">← Назад ко всем статьям</a>
+        
+        <div id="article-page-content">
+            <p>Загрузка статьи...</p>
+        </div>
+    </main>
+
+    <script>
+      
+        const urlParams = new URLSearchParams(window.location.search);
+        const articleId = urlParams.get('id');
+
+
+        
+        function displayArticle(data) {
+            const container = document.getElementById('article-page-content');
+            const article = data.find(a => a.id == articleId);
+
+            if (article) {
+                document.title = article.title + " — ВЕШАЛКА";
+                container.innerHTML = `
+                    <span class="article-category-tag">${article.category}</span>
+                    <h1 class="full-title">${article.title}</h1>
+                    <img src="${article.image}" class="full-article-image">
+                    <div class="article-full-text">
+                        <p>${article.fullContent}</p>
+                        <p style="margin-top:20px;"></p>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = "<h1>Статья не найдена</h1>";
+            }
+        }
+
+        // В этом месте мы обычно загружаем данные. 
+        // Для теста используем тот же массив, что был в script.js
+        const articlesData = [
+        {
+        id: 1,
+        title: "Тренды 2026: что носим этой весной?",
+        category: "мода",
+        date: "2026-03-15",
+        image: "./images/statya1.jpg", 
+        excerpt: "В последний день каникул рука так и тянется к телефону, чтобы проверить, что там нападало в рабочую почту подбодрить себя обновлением гардероба.",
+        fullContent: `
+            <p>Весенний сезон 2026 года обещает быть по-настоящему свежим. Основной акцент дизайнеры сделали на экологичность и возвращение к истокам. Главным цветом стал "травяной зеленый", который мы так любим в нашем журнале.</p>
+            
+            <br><br> <p>Важно помнить, что мода — это не только одежда, но и ощущение себя. В этом сезоне актуальны свободные силуэты и натуральные ткани, такие как лен и органический хлопок.</p>
+            
+            <br>
+            
+            <img src="./images/vnutri_1.jpg" class="inner-article-img" alt="Детали коллекции">
+            
+            <br>
+            
+            <p><b>Стильный совет:</b> Не бойтесь сочетать небесно-голубой с глубоким коричневым. Это сочетание выглядит дорого и благородно, напоминая о встрече неба и земли.</p>
+            
+            <br><br>
+            
+            <p>Завершающим штрихом любого образа станут аксессуары ручной работы. В эпоху диджитал, ручной труд ценится выше всего.</p>
+        `
+    },
+    {
+        id: 2,
+        title: "Белым-бело",
+        excerpt: "Нейтрально-белый — не только главный цвет 2026 года по версии Pantone, но и один из самых модных оттенков в макияже, судя по социальным сетям и свежим показам.",
+        category: "красота",
+        date: "2026-02-10",
+        image: "./images/statya2.jpg",
+        fullContent: `
+            <p> Судя по последним модным сезонам, белый макияж — уже почти классика. На показах весна-лето 2025 этот цвет был сплошь и рядом: на Mugler и Valliant у моделей были матовые белые тени во внутренних уголках глаз, на Ganni — белоснежные стрелки и накладные ресницы в тон. В сезоне осень-зима 2025/2026 белый был замечен на ресницах моделей Di Petsa и на веках у участниц кутюрного шоу Giorgio Armani Privé. Весной и летом 2026 года мы очевидно тоже будем белыми и пушистыми — показы Vaquera, Eckhaus Latta, Anrealage, Jane Wade и Bora Aksu прямое тому подтверждение.</p>
+            <br><br>
+            <img src="./images/beauty_1.png" class="inner-article-img" alt="белый карандаш можно использовать в качестве подложки!">
+            <br><br>
+            <p>Параллельно в тиктоке все еще вирусится макияж #iamcold, подразумевающий яркий румянец как с мороза и будто бы припорошенные снегом (то есть белой тушью) ресницы. Еще в тиктоке можно найти тысячи разных способов нанесения белых теней, а белый карандаш на слизистой там и вовсе называют самым громким бьюти-трендом.</p>
+        `
+    },
+    {
+        id: 3,
+        title: "Модный тренд слоу-лайф",
+        excerpt: "Чем быстрее мы живем и чем больше успеваем, тем важнее делать паузы и замедляться. Разбираемся, как тренд слоу-лайф учит нас заново дышать, слышать, видеть и ощущать и чем в этом смысле могут помочь окружающие нас предметы.",
+        category: "образ жизни",
+        date: "2026-01-20",
+        image: "./images/statya3.jpg",
+        fullContent: `
+            <p>Ваш дом — это продолжение вашего стиля. В 2026 году интерьерный дизайн следует за подиумным: натуральные материалы, много света и отсутствие визуального шума.</p>
+            <br><br>
+            <p>Используйте керамику ручной работы и сухоцветы для придания уюта без перегруза деталями.</p>
+        `
+    },
+    {
+        id: 4,
+        title: "35 пар обуви, которые будут греть вас всю зиму",
+        excerpt: "С подачи важнейших модных игроков носим меховую обувь не только по необходимости (не май месяц!), но и для фэшн-удовольствия. Поэтому собрали всё сразу в одном месте — от ультратеплых мунбутов и зооморфных сапог до Гринч-балеток и норковых вьетнамок. ",
+        category: "мода",
+        date: "2025-12-05",
+        image: "./images/statya4.jpg",
+        fullContent: `
+            <p>Облегающие сапоги-чулки </p>
+            <br><br>
+<p>Помню, как многие модницы зарекались никогда больше не носить скинни… </p>
+<br><br>
+<p>Что ж, в этому году нам вернули не только узкие джинсы, но и их ближайших родственников — сапоги-чулки. Радует, что тренд изменился, стал более… человечным, что ли.</p>
+          
+        `
+    },
+    {
+        id: 5,
+        title: "Броши и гольфы",
+        excerpt: "Аксессуары с недели моды в Париже.",
+        category: "показы",
+        date: "2026-03-01",
+        image: "./images/statya5.jpg",
+        fullContent: `
+            <p>Крупные серьги </p>
+<br><br>
+<p>Показ Schiaparelli еще одно доказательство того, что крупные серьги и объёмные украшения остаются с нами на сезон точно.</p>
+<br><br>
+<p>Винтажный стиль или крупные кристаллы выбирай по образу.</p>
+            <br><br>
+            
+        `
+    }
+];
+
+        displayArticle(articlesData);
+    </script>
+</body>
+</html>
